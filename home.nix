@@ -23,7 +23,7 @@
     ./home/llm.nix
     ./home/zathura.nix
     inputs.nix-flatpak.homeManagerModules.nix-flatpak
-    inputs.self.homeManagerModules.pi-coding-agent
+    inputs.self.homeManagerModules.pi-coding-agent-old
     inputs.self.homeManagerModules.dolphin-fix
   ];
 

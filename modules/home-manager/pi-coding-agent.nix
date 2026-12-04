@@ -6,14 +6,14 @@
 }:
 
 let
-  cfg = config.programs.pi-coding-agent;
+  cfg = config.programs.pi-coding-agent-old;
   jsonFormat = pkgs.formats.json { };
 
 in
 {
   meta.maintainers = [ lib.maintainers.farberbrodsky ];
 
-  options.programs.pi-coding-agent = {
+  options.programs.pi-coding-agent-old = {
     enable = lib.mkEnableOption "pi coding agent";
 
     package = lib.mkPackageOption pkgs "pi-coding-agent" { nullable = true; };
@@ -154,7 +154,7 @@ in
 
   config = lib.mkIf cfg.enable (
     lib.mkMerge [
-      { programs.pi-coding-agent.settings.npmCommand = lib.mkIf (cfg.npmCommand != null) cfg.npmCommand; }
+      { programs.pi-coding-agent-old.settings.npmCommand = lib.mkIf (cfg.npmCommand != null) cfg.npmCommand; }
       {
         # fd and ripgrep assumed to exist by pi. See: https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/src/utils/tools-manager.ts
         home = {

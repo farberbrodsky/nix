@@ -27,6 +27,7 @@
 
   # thank you so much github.com/spikespaz/dotfiles
   home.pointerCursor = {
+    enable = true;
     package = pkgs.quintom-cursor-theme;
     name = "Quintom_Ink";
     size = 24;

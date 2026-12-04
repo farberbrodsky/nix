@@ -87,7 +87,7 @@ lib.mkIf config.misha.shell.llms.enable {
       ];
     })
   ];
-  programs.pi-coding-agent = {
+  programs.pi-coding-agent-old = {
     enable = true;
     package = null;
     settings = {
