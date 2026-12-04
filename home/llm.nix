@@ -87,7 +87,7 @@ lib.mkIf config.misha.shell.llms.enable {
       ];
     })
   ];
-  programs.pi-coding-agent-old = {
+  programs.pi-coding-agent = {
     enable = true;
     package = null;
     settings = {
@@ -99,35 +99,49 @@ lib.mkIf config.misha.shell.llms.enable {
       ];
       defaultThinkingLevel = "medium";
       packages = [ "npm:@tintinweb/pi-subagents" ];
-    };
-    skills = {
-      skill-creator.source = anthropic-skills + "/skills/skill-creator";
-      pdf.source = anthropic-skills + "/skills/pdf";
-      modern-python.source = trailofbits-skills + "/plugins/modern-python/skills/modern-python";
-      skill-extractor.source = toString ./skills/skill-extractor;
-      web-search.source = oh-pi + "/packages/skills/skills/web-search";
-      web-fetch.source = oh-pi + "/packages/skills/skills/web-fetch";
-    };
-    promptTemplates = {
-      commit = builtins.readFile (oh-pi + "/packages/prompts/prompts/commit.md");
+      # Keeps `npm install -g` out of the nix profile.
+      npmCommand = [
+        "npm"
+        "--prefix"
+        "${config.home.homeDirectory}/.pi/npm/"
+      ];
+
+      # Replaces the old module's `skills`/`promptTemplates` options.
+      skills = [
+        (anthropic-skills + "/skills/skill-creator")
+        (anthropic-skills + "/skills/pdf")
+        (trailofbits-skills + "/plugins/modern-python/skills/modern-python")
+        ./skills/skill-extractor
+        (oh-pi + "/packages/skills/skills/web-search")
+        (oh-pi + "/packages/skills/skills/web-fetch")
+      ];
+      prompts = [ (oh-pi + "/packages/prompts/prompts/commit.md") ];
     };
   };
-  home.file.".pi/agent/mcp.json".source = jsonFormat.generate "pi-mcp" {
-    mcpServers = {
-      chrome-devtools = {
-        command = "${pkgs.nodejs}/bin/npx";
-        args = [
-          "-y"
-          "chrome-devtools-mcp@latest"
-          "--no-usage-statistics"
-          "--executable-path"
-          "${pkgs.chromium}/bin/chromium"
-        ];
+
+  home = {
+    # Replaces the old module's `skipVersionCheck` option.
+    sessionVariables.PI_SKIP_VERSION_CHECK = "1";
+
+    # No module option exists for mcp.json (settings.json has no
+    # `mcpServers` key), so it stays a plain home.file.
+    file.".pi/agent/mcp.json".source = jsonFormat.generate "pi-mcp" {
+      mcpServers = {
+        chrome-devtools = {
+          command = "${pkgs.nodejs}/bin/npx";
+          args = [
+            "-y"
+            "chrome-devtools-mcp@latest"
+            "--no-usage-statistics"
+            "--executable-path"
+            "${pkgs.chromium}/bin/chromium"
+          ];
+        };
+        # temporary build failures due to fastmcp
+        # nixos = {
+        #   command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
+        # };
       };
-      # temporary build failures due to fastmcp
-      # nixos = {
-      #   command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
-      # };
     };
   };
 }
