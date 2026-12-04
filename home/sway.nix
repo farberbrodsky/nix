@@ -179,6 +179,16 @@ in
             command = "mako";
             always = false;
           }
+          # Runs as a sway child so it inherits the correct $SWAYSOCK. Started
+          # by systemd it would get the previous session's socket instead.
+          {
+            command = "${pkgs.python3}/bin/python3 -u ${
+              pkgs.replaceVars ./sway/focus-watch.py {
+                swaymsg = "${pkgs.sway}/bin/swaymsg";
+              }
+            }";
+            always = false;
+          }
         ];
         fonts = {
           names = [ "JetBrainsMono Nerd Font" ];
@@ -302,26 +312,6 @@ in
             criteria.class = "Spotify";
           }
         ];
-      };
-    };
-
-    systemd.user.services.sway-focus-watch = {
-      Unit = {
-        Description = "Track focused sway window for Mod+Return dispatch";
-        PartOf = [ "sway-session.target" ];
-      };
-      Service = {
-        Type = "simple";
-        ExecStart = "${pkgs.python3}/bin/python3 -u ${
-          pkgs.replaceVars ./sway/focus-watch.py {
-            swaymsg = "${pkgs.sway}/bin/swaymsg";
-          }
-        }";
-        Restart = "on-failure";
-        RestartSec = 2;
-      };
-      Install = {
-        WantedBy = [ "sway-session.target" ];
       };
     };
 

@@ -56,50 +56,46 @@ def main():
     if focused is not None:
         write(app_id(focused))
 
-    while True:
+    # No retry loop: iterating this pipe ends when sway's socket closes, which
+    # also ends this process, and the next sway session starts its own watcher.
+    proc = subprocess.Popen(
+        [SWAYMSG, "-m", "-t", "subscribe", '["window","workspace"]'],
+        stdout=subprocess.PIPE,
+        text=True,
+    )
+    for line in proc.stdout:
         try:
-            proc = subprocess.Popen(
-                [SWAYMSG, "-m", "-t", "subscribe", '["window","workspace"]'],
-                stdout=subprocess.PIPE,
-                text=True,
-            )
-            for line in proc.stdout:
-                try:
-                    event = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                change = event.get("change")
-                container = event.get("container")
-                if container is not None:
-                    if change == "focus":
-                        focus_id = container.get("id")
-                        write(app_id(container))
-                    elif change in ("close", "move") and container.get("id") == focus_id:
-                        focused = focused_from_tree()
-                        if (
-                            change == "close"
-                            and focused is not None
-                            and focused.get("id") == container.get("id")
-                        ):
-                            focused = None
-                        focus_id = focused.get("id") if focused is not None else None
-                        write(app_id(focused or {}))
-                    continue
-
-                current = event.get("current")
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        change = event.get("change")
+        container = event.get("container")
+        if container is not None:
+            if change == "focus":
+                focus_id = container.get("id")
+                write(app_id(container))
+            elif change in ("close", "move") and container.get("id") == focus_id:
+                focused = focused_from_tree()
                 if (
-                    change == "focus"
-                    and current is not None
-                    and current.get("type") == "workspace"
+                    change == "close"
+                    and focused is not None
+                    and focused.get("id") == container.get("id")
                 ):
-                    focused = first_focused(current)
-                    focus_id = focused.get("id") if focused is not None else None
-                    write(app_id(focused or {}))
-            proc.wait()
-        except FileNotFoundError:
-            pass
-        except OSError:
-            pass
+                    focused = None
+                focus_id = focused.get("id") if focused is not None else None
+                write(app_id(focused or {}))
+            continue
+
+        current = event.get("current")
+        if (
+            change == "focus"
+            and current is not None
+            and current.get("type") == "workspace"
+        ):
+            focused = first_focused(current)
+            focus_id = focused.get("id") if focused is not None else None
+            write(app_id(focused or {}))
+    proc.wait()
 
 
 if __name__ == "__main__":
