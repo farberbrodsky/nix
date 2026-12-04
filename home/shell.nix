@@ -26,8 +26,22 @@
     "l" = "eza";
   };
   programs.bash.initExtra = ''
-    [ -d "$HOME/.npm-global/bin" ] && PATH="$PATH:$HOME/.npm-global/bin"
-    [ -d "$HOME/.local/bin" ] && PATH="$PATH:$HOME/.local/bin"
+    # Append a directory to PATH, but only if it exists and is not already there.
+    # The check keeps PATH free of duplicates when shells are nested (tmux,
+    # distrobox, subshells) since PATH is inherited from the parent shell.
+    _path_add() {
+      local dir="$1"
+      [ -d "$dir" ] || return 0
+      case ":$PATH:" in
+        *":$dir:"*) ;;
+        *) PATH="$PATH:$dir" ;;
+      esac
+    }
+    # ~/.nix-profile/bin is missing inside distrobox containers.
+    _path_add "$HOME/.nix-profile/bin"
+    _path_add "$HOME/.npm-global/bin"
+    _path_add "$HOME/.local/bin"
+    unset -f _path_add
     eval "$(zoxide init bash)"
   ''
   + builtins.readFile ./dotfiles/bashprompt.sh;
