@@ -9,6 +9,7 @@
   programs.vscode = lib.mkIf config.misha.desktop.enable {
     enable = true;
     profiles.default = {
+      mutableUserSettings = true;
       enableExtensionUpdateCheck = false;
       enableUpdateCheck = false;
       extensions = with pkgs.vscode-extensions; [
