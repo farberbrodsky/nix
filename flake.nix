@@ -35,6 +35,11 @@
       my-utils = import ./utils inputs;
       hosts = import ./hosts;
 
+      # Hosts only get a system/home config if they define one, so a host that is
+      # e.g. managed by home-manager on another distro stays a home-only entry.
+      nixosHosts = nixpkgs.lib.filterAttrs (_: host: host ? system) hosts;
+      homeHosts = nixpkgs.lib.filterAttrs (_: host: host ? home) hosts;
+
       systems = [
         "aarch64-linux"
         "i686-linux"
@@ -79,7 +84,7 @@
             ./configuration.nix
           ];
         }
-      ) hosts;
+      ) nixosHosts;
 
       homeConfigurations = nixpkgs.lib.mapAttrs' (
         host: hostConfig:
@@ -99,6 +104,6 @@
             };
           }
         )
-      ) hosts;
+      ) homeHosts;
     };
 }

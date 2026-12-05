@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   imports = [
@@ -67,10 +72,10 @@
     # '')
 
     (writeShellScriptBin "M-hm" ''
-      exec home-manager --flake /persist/nix "$@"
+      exec home-manager --flake ${config.misha.flake.dir} "$@"
     '')
     (writeShellScriptBin "M-nixos-rebuild" ''
-      exec sudo nixos-rebuild --flake /persist/nix "$@"
+      exec sudo nixos-rebuild --flake ${config.misha.flake.dir} "$@"
     '')
     (writeShellScriptBin "M-optnix-hm" ''
       exec optnix -s home-manager "$@"
@@ -79,8 +84,8 @@
       exec optnix -s nixos "$@"
     '')
     (writeShellScriptBin "M-up" ''
-      nix build /home/misha/code/updog
-      exec /home/misha/code/updog/result/bin/updog group nix-complete-no-commit -f /home/misha/code/updog/updates.toml
+      nix build ${config.misha.updog.dir}
+      exec ${config.misha.updog.dir}/result/bin/updog group nix-complete-no-commit -f ${config.misha.updog.dir}/updates.toml
     '')
     (writeShellScriptBin "M-clean" ''
       set -euo pipefail

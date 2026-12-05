@@ -18,6 +18,18 @@
         type = lib.types.int;
       };
 
+      # Where this flake lives. Used by the generated helper scripts and aliases.
+      flake.dir = mkOption {
+        default = "/persist/nix";
+        type = lib.types.str;
+      };
+
+      # Checkout of updog used by M-up.
+      updog.dir = mkOption {
+        default = "/home/misha/code/updog";
+        type = lib.types.str;
+      };
+
       # Normal desktop stuff
       desktop.enable = mkEnableOption "desktop";
       desktop.laptop.enable = mkEnableOption "laptop";

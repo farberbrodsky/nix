@@ -22,7 +22,7 @@
   ];
   programs.bash.enable = true;
   programs.bash.shellAliases = {
-    "cfg" = "cd /persist/nix/";
+    "cfg" = "cd ${config.misha.flake.dir}";
     "l" = "eza";
   };
   programs.bash.initExtra = ''

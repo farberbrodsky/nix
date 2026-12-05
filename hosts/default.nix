@@ -41,6 +41,7 @@
       home.homeDirectory = "/home/user";
     };
     misha = {
+      flake.dir = "/home/user/nix";
       shell.llms.enable = true;
       shell.lsp = {
         nix = true;

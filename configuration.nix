@@ -57,7 +57,7 @@
   programs.git = {
     enable = true;
     config = {
-      safe.directory = "/persist/nix";
+      safe.directory = config.misha.flake.dir;
     };
   };
 

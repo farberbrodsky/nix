@@ -13,7 +13,7 @@
         home-manager = {
           description = "home-manager configuration for this system";
           options-list-cmd = ''
-            nix eval "/persist/nix#homeConfigurations.${config.home.username}@${hostname}" --json --apply 'input: let
+            nix eval "${config.misha.flake.dir}#homeConfigurations.${config.home.username}@${hostname}" --json --apply 'input: let
               inherit (input) options pkgs;
 
               optionsList = builtins.filter
@@ -30,12 +30,12 @@
           #       name = lib.removePrefix "home-manager.users.${config.home.username}." o.name;
           #     };
           # };
-          evaluator = "nix eval /persist/nix#homeConfigurations.${config.home.username}@${hostname}.config.{{ .Option }}";
+          evaluator = "nix eval ${config.misha.flake.dir}#homeConfigurations.${config.home.username}@${hostname}.config.{{ .Option }}";
         };
         nixos = {
           description = "nixos flake configuration for this system";
           options-list-cmd = ''
-            nix eval "/persist/nix#nixosConfigurations.${hostname}" --json --apply 'input: let
+            nix eval "${config.misha.flake.dir}#nixosConfigurations.${hostname}" --json --apply 'input: let
               inherit (input) options pkgs;
 
               optionsList = builtins.filter
@@ -44,7 +44,7 @@
             in
               optionsList'
           '';
-          evaluator = "nix eval /persist/nix#nixosConfigurations.${hostname}.config.{{ .Option }}";
+          evaluator = "nix eval ${config.misha.flake.dir}#nixosConfigurations.${hostname}.config.{{ .Option }}";
         };
       };
     };
