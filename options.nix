@@ -79,6 +79,7 @@
       };
 
       system.nix-ld.enable = mkEnableOption "nix-ld";
+      system.tailscale.enable = mkEnableOption "tailscale";
       system.libvirt.enable = mkEnableOption "libvirtd";
       system.libvirt.virt-manager.enable = mkEnableOption "virt-manager";
 

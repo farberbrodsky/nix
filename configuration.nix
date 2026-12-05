@@ -20,6 +20,7 @@
     ./system/gaming.nix
     ./system/flake-utils.nix
     ./system/nix-ld.nix
+    ./system/tailscale.nix
     ./system/virtualization.nix
     inputs.impermanence.nixosModules.impermanence
   ];
