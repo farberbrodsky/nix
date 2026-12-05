@@ -46,9 +46,6 @@
     config.allowUnfree = true;
   };
 
-  misha.desktop.enable = true;
-  misha.desktop.personal.enable = true;
-
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = with pkgs; [
