@@ -106,6 +106,9 @@
     gid = 1000;
   };
 
+  # fix for xdg-document-portal.service
+  programs.fuse.enable = true;
+
   # console = {
   #   font = "Lat2-Terminus16";
   #   keyMap = "us";
