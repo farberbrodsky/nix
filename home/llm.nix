@@ -112,22 +112,24 @@ lib.mkIf config.misha.shell.llms.enable {
       commit = builtins.readFile (oh-pi + "/packages/prompts/prompts/commit.md");
     };
   };
-  home.file.".pi/agent/mcp.json".source = jsonFormat.generate "pi-mcp" {
-    mcpServers = {
-      chrome-devtools = {
-        command = "${pkgs.nodejs}/bin/npx";
-        args = [
-          "-y"
-          "chrome-devtools-mcp@latest"
-          "--no-usage-statistics"
-          "--executable-path"
-          "${pkgs.chromium}/bin/chromium"
-        ];
+  home.file.".pi/agent/mcp.json" =
+    let
+      mcpServers = lib.optionalAttrs config.misha.shell.llms.chromeDevtoolsMcp.enable {
+        chrome-devtools = {
+          command = "${pkgs.nodejs}/bin/npx";
+          args = [
+            "-y"
+            "chrome-devtools-mcp@latest"
+            "--no-usage-statistics"
+            "--executable-path"
+            "${pkgs.chromium}/bin/chromium"
+          ];
+        };
+        # temporary build failures due to fastmcp
+        # nixos = {
+        #   command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
+        # };
       };
-      # temporary build failures due to fastmcp
-      # nixos = {
-      #   command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
-      # };
-    };
-  };
+    in
+    lib.mkIf (mcpServers != { }) { source = jsonFormat.generate "pi-mcp" { inherit mcpServers; }; };
 }

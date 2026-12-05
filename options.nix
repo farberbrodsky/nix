@@ -76,6 +76,11 @@
       desktopApps.keepassxc.enable = desktopPersonalDefault "keepassxc";
 
       shell.llms.enable = desktopDefault "llms";
+      shell.llms.chromeDevtoolsMcp.enable = mkOption {
+        default = true;
+        description = "Whether to enable the chrome-devtools MCP server for pi.";
+        type = lib.types.bool;
+      };
 
       syncthing.enable = desktopPersonalDefault "syncthing";
 

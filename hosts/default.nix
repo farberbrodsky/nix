@@ -43,6 +43,7 @@
     misha = {
       flake.dir = "/home/user/nix";
       shell.llms.enable = true;
+      shell.llms.chromeDevtoolsMcp.enable = false;
       shell.lsp = {
         nix = true;
         shell = true;
