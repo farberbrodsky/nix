@@ -38,11 +38,11 @@
       esac
     }
     # ~/.nix-profile/bin is missing inside distrobox containers.
-    _path_add "$HOME/.nix-profile/bin"
-    _path_add "$HOME/.npm-global/bin"
     _path_add "$HOME/.local/bin"
+    _path_add "$HOME/.npm-global/bin"
+    _path_add "$HOME/.nix-profile/bin"
     unset -f _path_add
-    eval "$(zoxide init bash)"
+    command -v zoxide >/dev/null && eval "$(zoxide init bash)"
   ''
   + builtins.readFile ./dotfiles/bashprompt.sh;
   home.file.".gitstatus.sh".source = ./dotfiles/gitstatus.sh;
