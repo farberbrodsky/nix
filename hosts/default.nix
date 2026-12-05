@@ -35,4 +35,18 @@
       };
     };
   };
+  vps = {
+    home = {
+      home.username = "user";
+      home.homeDirectory = "/home/user";
+    };
+    misha = {
+      shell.llms.enable = true;
+      shell.lsp = {
+        nix = true;
+        shell = true;
+        python = true;
+      };
+    };
+  };
 }

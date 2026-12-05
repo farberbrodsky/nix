@@ -49,10 +49,6 @@
   misha.desktop.enable = true;
   misha.desktop.personal.enable = true;
 
-  # Home Manager needs a bit of information about you and the paths it should manage.
-  home.username = (import ./home/identity.nix).username;
-  home.homeDirectory = (import ./home/identity.nix).homeDirectory;
-
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = with pkgs; [

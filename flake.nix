@@ -83,7 +83,7 @@
 
       homeConfigurations = nixpkgs.lib.mapAttrs' (
         host: hostConfig:
-        nixpkgs.lib.nameValuePair "misha@${host}" (
+        nixpkgs.lib.nameValuePair "${hostConfig.home.home.username}@${host}" (
           home-manager.lib.homeManagerConfiguration {
             # TODO improve
             pkgs = nixpkgs.legacyPackages.x86_64-linux;
