@@ -156,18 +156,17 @@ in
         };
       in
       [
-        # does not compile: pkgs.vimExtraPlugins.catppuccin-catppuccin
+        catppuccin-nvim
         pkgs.vimExtraPlugins.vim-airline-vim-airline
         pkgs.vimExtraPlugins.vim-airline-themes-vim-airline
         pkgs.vimExtraPlugins.nvim-surround-kylechui
-        # does not compile: pkgs.vimExtraPlugins.indent-blankline-nvim-lukas-reineke
+        indent-blankline-nvim
         pkgs.vimExtraPlugins.vim-fugitive-tpope
         pkgs.vimExtraPlugins.gitsigns-nvim-lewis6991
         pkgs.vimExtraPlugins.hop-nvim-smoka7
-        # does not compile: pkgs.vimExtraPlugins.telescope-nvim-nvim-telescope
-        # does not compile: pkgs.vimExtraPlugins.plenary-nvim-nvim-lua
+        telescope-nvim
+        plenary-nvim
         pkgs.vimExtraPlugins.nvim-treesitter-nvim-treesitter
-        # does not compile: pkgs.vimExtraPlugins.nvim-autopairs-windwp
         {
           plugin = nvim-treesitter-textobjects;
           optional = true;
