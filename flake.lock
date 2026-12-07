@@ -62,11 +62,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796067365,
-        "narHash": "sha256-GMsuhRbsixRg99kZt8tELXirgzTHQw5YYjYPiJDjjvE=",
+        "lastModified": 1796531802,
+        "narHash": "sha256-+nReW9+RcOIYXKHUa+m5IqMbUGK+EZjpd1BUzhmW5b4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "475da2fb56cd614867ca5609822d0423463df245",
+        "rev": "5c6bfac978daf0f4a5654229381c03e61343229e",
         "type": "github"
       },
       "original": {
@@ -161,11 +161,11 @@
         "poetry2nix": "poetry2nix"
       },
       "locked": {
-        "lastModified": 1796373352,
-        "narHash": "sha256-j9jdqdzWeL7o+ou848qcggZz3MEaBEthN4Lj6uSfpBk=",
+        "lastModified": 1796593708,
+        "narHash": "sha256-1FGgcq9GT/6dK2stIeaJ0gEq4KsiBMGoTM8oiQyNmpk=",
         "owner": "NixNeovim",
         "repo": "NixNeovimPlugins",
-        "rev": "50877c02f1af50850fca598e23117a99279b655d",
+        "rev": "dd07264612a192c24095cfff9550959ad4e3b265",
         "type": "github"
       },
       "original": {
@@ -230,11 +230,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796390981,
-        "narHash": "sha256-p9F9bNsHWv4r6UdJsr2rK7RtF8nnOP4kbkfLi7IBPyI=",
+        "lastModified": 1796663692,
+        "narHash": "sha256-BkXZ0i/pC3ESNEBO0jGLtF19swop2WWb35OT0fD09WU=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "24e106edd484d5ddcac97acc76a29fc6b4ff4e3c",
+        "rev": "49c94ff86f50e296aa07701cd3fb5f1e1b3a2345",
         "type": "github"
       },
       "original": {
