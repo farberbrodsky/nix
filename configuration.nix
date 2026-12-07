@@ -52,6 +52,7 @@
     htop
     man-pages
     man-pages-posix
+    lsof
   ];
 
   programs.git = {
