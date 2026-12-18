@@ -67,6 +67,7 @@
   environment.variables.EDITOR = "nvim";
 
   networking.networkmanager.enable = true;
+  networking.networkmanager.wait-online.enable = false;
 
   # Set your time zone.
   time.timeZone = "Asia/Jerusalem";
