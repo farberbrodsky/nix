@@ -24,6 +24,7 @@
       system.libvirt.enable = true;
       system.libvirt.virt-manager.enable = true;
       shell.llms.enable = true;
+      shell.llms.codex.enable = true;
       shell.lsp = {
         rust = true;
         java = true;

@@ -76,6 +76,7 @@
       desktopApps.keepassxc.enable = desktopPersonalDefault "keepassxc";
 
       shell.llms.enable = desktopDefault "llms";
+      shell.llms.codex.enable = mkEnableOption "OpenAI Codex CLI";
       shell.llms.chromeDevtoolsMcp.enable = mkOption {
         default = true;
         description = "Whether to enable the chrome-devtools MCP server for pi.";
